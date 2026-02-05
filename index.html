@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hey You ❤️</title>
+<style>
+body {
+  background: linear-gradient(#ff9a9e, #fad0c4);
+  font-family: Arial;
+  text-align: center;
+  padding-top: 120px;
+  color: #fff;
+}
+button {
+  background: white;
+  color: #ff4d6d;
+  border: none;
+  padding: 15px 25px;
+  font-size: 18px;
+  border-radius: 25px;
+  margin: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button:hover {
+  transform: scale(1.1);
+}
+#hidden {
+  display: none;
+  font-size: 28px;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hey… I made something for you 😊</h1>
+<p>Click below</p>
+
+<button onclick="next()">Continue</button>
+
+<div id="step2" style="display:none;">
+  <h2>You make my days better</h2>
+  <p>And I kinda like having you around...</p>
+  <button onclick="showQuestion()">Okay and?</button>
+</div>
+
+<div id="hidden">
+  <h1>Will you be my Valentine? ❤️</h1>
+  <button onclick="yes()">YES</button>
+  <button id="no" onmouseover="moveNo()">No</button>
+</div>
+
+<script>
+function next(){
+  document.getElementById("step2").style.display="block";
+}
+function showQuestion(){
+  document.getElementById("hidden").style.display="block";
+}
+function moveNo(){
+  let btn=document.getElementById("no");
+  btn.style.position="absolute";
+  btn.style.top=Math.random()*400+"px";
+  btn.style.left=Math.random()*400+"px";
+}
+function yes(){
+  document.body.innerHTML="<h1 style='margin-top:200px'>YAY ❤️ See you on Valentine’s 😌</h1>";
+}
+</script>
+
+</body>
+</html>
